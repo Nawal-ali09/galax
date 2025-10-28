@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three.js Test</title>
+  <style>
+
+    /* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+
+   body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Press Start 2P', cursive;
+  background: black;
+}
+
+.signature {
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffeb00;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 2px solid #344CB7;
+  padding: 15px 20px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  z-index: 100;
+  text-shadow: 0 0 10px #FFEB00, 0 0 20px #577BC1;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(87, 123, 193, 0.5);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.signature:hover {
+  color: #344CB7; /* Text becomes blue */
+  border-color: #ffeb00; /* Border becomes yellow */
+  text-shadow: 0 0 20px #344CB7, 0 0 40px #FFEB00;
+  box-shadow: 0 0 40px rgba(255, 235, 0, 0.7);
+}
+
+
+
+  .info-box {
+  position: fixed;
+  right: 20px;
+  top: 60%;
+  transform: translateY(-50%);
+  color: #ffeb00;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 2px solid #344CB7;
+  padding: 20px 25px;
+  width: 240px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: left;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  text-shadow: 0 0 8px #577BC1, 0 0 20px #344CB7;
+  z-index: 100;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.info-box h2 {
+  font-size: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #ffeb00;
+  text-shadow: 0 0 10px #FFEB00, 0 0 20px #577BC1;
+  transition: all 0.4s ease;
+}
+
+/* ✨ Hover Effect ✨ */
+.info-box:hover {
+  color: #344CB7; /* Text becomes blue */
+  border-color: #ffeb00; /* Border becomes yellow */
+  text-shadow: 0 0 20px #344CB7, 0 0 40px #FFEB00;
+  box-shadow: 0 0 40px rgba(255, 235, 0, 0.7);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.info-box:hover h2 {
+  color: #344CB7; /* Heading text also turns blue */
+  text-shadow: 0 0 20px #344CB7, 0 0 40px #FFEB00;
+}
+
+.left-info-box {
+  position: fixed;
+  left: 20px;
+  top: 40%;
+  transform: translateY(-50%);
+  color: #ffeb00;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 2px solid #344CB7;
+  padding: 20px 25px;
+  width: 240px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: left;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  text-shadow: 0 0 8px #577BC1, 0 0 20px #344CB7;
+  z-index: 100;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.left-info-box h2 {
+  font-size: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #ffeb00;
+  text-shadow: 0 0 10px #FFEB00, 0 0 20px #577BC1;
+  transition: all 0.4s ease;
+}
+
+/* ✨ Hover Effect ✨ */
+.left-info-box:hover {
+  color: #344CB7; /* Text becomes blue */
+  border-color: #ffeb00; /* Border becomes yellow */
+  text-shadow: 0 0 20px #344CB7, 0 0 40px #FFEB00;
+  box-shadow: 0 0 40px rgba(255, 235, 0, 0.7);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.left-info-box:hover h2 {
+  color: #344CB7;
+  text-shadow: 0 0 20px #344CB7, 0 0 40px #FFEB00;
+}
+
+.social-icons {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  gap: 20px;
+  z-index: 200;
+}
+
+.social-icons .icon {
+  color: #ffeb00;
+  font-size: 24px;
+  transition: all 0.4s ease;
+  text-shadow: 0 0 10px #FFEB00, 0 0 20px #344CB7;
+}
+
+.social-icons .icon:hover {
+  color: #344CB7;
+  text-shadow: 0 0 20px #FFEB00, 0 0 40px #344CB7;
+  transform: scale(1.2) rotate(10deg);
+}
+
+</style>
+
+</head>
+<body>
+  <script type="module" src="./main.js"></script>
+  <div class="signature">GALAX</div>
+<div class="info-box">
+  <h2>Interactive Galaxy Particles</h2>
+  <p>
+    A 3D orbiting particle system built using <strong>Three.js</strong>.<br>
+    It simulates galactic motion with layered blue hues and a glowing yellow core.<br>
+    Designed and developed by Nawal.
+  </p>
+</div>
+
+<div class="left-info-box">
+  <h2>About the Creator</h2>
+  <p>
+    Hi, I’m <strong>Nawal</strong> — a Computer Engineering student and developer.<br>
+    Passionate about creating immersive 3D visuals, creative code, and interactive designs.
+  </p>
+</div>
+
+<div class="social-icons">
+  <a href="https://www.linkedin.com/in/yourusername" target="_blank" class="icon linkedin">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+  <a href="https://www.instagram.com/yourusername" target="_blank" class="icon instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  <a href="https://www.behance.net/yourusername" target="_blank" class="icon behance">
+    <i class="fa-brands fa-behance"></i>
+  </a>
+</div>
+
+
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"></script>
+</html>
